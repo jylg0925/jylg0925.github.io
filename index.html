@@ -27,39 +27,33 @@ button.ok{background:#27ae60}
 .row>*{flex:1}
 .row>.fix{flex:0 0 auto}
 .stat{font-size:12px;color:#999;margin-top:8px}
-/* 待办 */
 #todoList{list-style:none}
 #todoList li{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px dashed #eee}
 #todoList li span{flex:1}
 #todoList li.done span{text-decoration:line-through;color:#aaa}
 .circle{width:18px;height:18px;border:2px solid #667eea;border-radius:50%;cursor:pointer;flex-shrink:0}
 li.done .circle{background:#667eea}
-/* 番茄钟 */
 .timer{text-align:center}
 .timer .time{font-size:52px;font-weight:bold;color:#5b4a9e;margin:10px 0;font-variant-numeric:tabular-nums}
 .timer .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .timer .btns button{padding:7px 12px;font-size:13px}
 .timer .btns .mode{background:#e8eaf6;color:#5b4a9e}
 .timer .btns .mode.on{background:#667eea;color:#fff}
-/* 换算/进制 */
 .unit-row{display:flex;gap:8px;align-items:center;margin-top:10px}
 .unit-row label{width:70px;font-size:13px;color:#666;flex-shrink:0}
 .unit-row input,.unit-row select{flex:1}
 .result{margin-top:12px;background:#f4f5fb;border-radius:8px;padding:10px;font-size:14px;color:#5b4a9e;min-height:40px;word-break:break-all}
 .tip{font-size:12px;color:#999;margin-top:8px}
-/* 课程表 */
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{border:1px solid #e3e3f0;padding:6px;text-align:center}
 th{background:#f4f5fb;color:#5b4a9e}
 td .del{color:#e74c3c;cursor:pointer;border:none;background:none;padding:0 4px}
-/* 快递 */
 #expList{list-style:none}
 #expList li{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px dashed #eee;font-size:14px}
 #expList li span{flex:1}
 #expList li.got span{color:#aaa;text-decoration:line-through}
 .badge{font-size:11px;padding:2px 6px;border-radius:10px;background:#ffe9d6;color:#e67e22;flex-shrink:0}
 .badge.got{background:#d5f5e3;color:#27ae60}
-/* 函数图像 */
 #plotCanvas{width:100%;background:#fafaff;border:1px solid #e3e3f0;border-radius:8px;touch-action:none}
 .plot-ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .plot-ctrl input{flex:2;min-width:140px}
@@ -75,9 +69,7 @@ footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24
     <h1>📚 校园学习工具箱</h1>
     <p>待办 · 专注 · 换算 · 进制 · 课程表 · 快递 · 函数图像 · 便签</p >
   </header>
-
   <div class="grid">
-    <!-- 今日待办 -->
     <div class="card">
       <h2>✅ 今日待办</h2>
       <div class="row">
@@ -87,8 +79,6 @@ footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24
       <ul id="todoList"></ul>
       <div class="stat" id="todoStat"></div>
     </div>
-
-    <!-- 番茄专注钟 -->
     <div class="card">
       <h2>⏱️ 番茄专注钟</h2>
       <div class="timer">
@@ -105,8 +95,6 @@ footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24
         </div>
       </div>
     </div>
-
-    <!-- 单位换算 -->
     <div class="card">
       <h2>🔁 单位换算</h2>
       <div class="row">
@@ -123,8 +111,6 @@ footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24
       <div class="unit-row"><label>到</label><select id="unitTo" onchange="calcUnit()"></select></div>
       <div class="result" id="unitResult"></div>
     </div>
-
-    <!-- 进制转换 -->
     <div class="card">
       <h2>🧮 进制转换</h2>
       <div class="row">
@@ -145,8 +131,6 @@ footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24
       <div class="result" id="baseResult"></div>
       <div class="tip">支持 2/8/10/16 进制互转，十六进制可输入 a-f 或 A-F，支持负数。</div>
     </div>
-
-    <!-- 课程表 -->
     <div class="card wide">
       <h2>📅 我的课程表</h2>
       <div class="row">
@@ -164,8 +148,6 @@ footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24
       </table>
       <div class="stat" id="csStat"></div>
     </div>
-
-    <!-- 快递记录 -->
     <div class="card">
       <h2>📦 快递记录</h2>
       <div class="row">
@@ -176,15 +158,11 @@ footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24
       <ul id="expList"></ul>
       <div class="stat" id="expStat"></div>
     </div>
-
-    <!-- 速记便签 -->
     <div class="card">
       <h2>📝 速记便签</h2>
       <textarea id="note" style="height:150px;resize:vertical" placeholder="随手记灵感、知识点……" oninput="saveNote()"></textarea>
       <div class="tip" id="noteTip">已自动保存在本机</div>
     </div>
-
-    <!-- 函数图像 -->
     <div class="card wide">
       <h2>📈 函数图像绘制</h2>
       <div class="plot-ctrl">
@@ -206,123 +184,116 @@ footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24
       <canvas id="plotCanvas" width="1120" height="420"></canvas>
       <div class="legend" id="plotMsg"></div>
       <div class="legend">
-        支持：<b>+ - * / ^</b> 运算，<b>sin cos tan asin acos atan log ln sqrt abs exp</b> 函数，
-        常量 <b>pi</b>、<b>e</b>。例如：<b>sin(x)</b>、<b>x^2-2*x+1</b>、<b>1/x</b>、<b>sqrt(abs(x))</b>、<b>exp(-x^2)</b>
+        支持：<b>+ - * / ^</b> 运算，<b>sin cos tan asin acos atan log ln sqrt abs exp</b> 函数，常量 <b>pi</b>、<b>e</b>。
       </div>
     </div>
   </div>
-
   <footer>校园学习工具箱 · 纯前端实现，数据仅存于你的浏览器</footer>
 </div>
 
 <script>
-/* ============ 工具函数 ============ */
 function load(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v==null?def:v}catch(e){return def}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-/* ============ 今日待办 ============ */
+/* 待办 */
 let todos=load('todos',[]);
-function addTodo(){
-  const el=document.getElementById('todoInput'),v=el.value.trim();
-  if(!v)return;
-  todos.push({text:v,done:false});el.value='';save('todos',todos);renderTodos();
-}
-function toggleTodo(i){todos[i].done=!todos[i].done;save('todos',todos);renderTodos()}
-function delTodo(i){todos.splice(i,1);save('todos',todos);renderTodos()}
-function renderTodos(){
-  const ul=document.getElementById('todoList');ul.innerHTML='';
-  todos.forEach((t,i)=>{
-    const li=document.createElement('li');
-    if(t.done)li.className='done';
-    li.innerHTML='<div class="circle" onclick="toggleTodo('+i+')"></div><span>'+esc(t.text)+'</span><button class="del mini warn" onclick="delTodo('+i+')">✕</button>';
-    ul.appendChild(li);
-  });
-  document.getElementById('todoStat').textContent='共 '+todos.length+' 项，已完成 '+todos.filter(t=>t.done).length+' 项';
-}
+function addTodo(){const el=document.getElementById('todoInput'),v=el.value.trim();if(!v)return;todos.push({text:v,done:false});el.value='';save('todos',todos);renderTodos();}
+function toggleTodo(i){todos[i].done=!todos[i].done;save('todos',todos);renderTodos();}
+function delTodo(i){todos.splice(i,1);save('todos',todos);renderTodos();}
+function renderTodos(){const ul=document.getElementById('todoList');ul.innerHTML='';todos.forEach((t,i)=>{const li=document.createElement('li');if(t.done)li.className='done';li.innerHTML='<div class="circle" onclick="toggleTodo('+i+')"></div><span>'+esc(t.text)+'</span><button class="del mini warn" onclick="delTodo('+i+')">✕</button>';ul.appendChild(li);});document.getElementById('todoStat').textContent='共 '+todos.length+' 项，已完成 '+todos.filter(t=>t.done).length+' 项';}
 document.getElementById('todoInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()});
 
-/* ============ 番茄专注钟 ============ */
+/* 番茄钟 */
 let total=25*60,left=total,timer=null;
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function setMode(btn,min){
-  document.querySelectorAll('.mode').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');total=min*60;left=total;
-  document.getElementById('timeShow').textContent=fmt(left);
-}
-function startTimer(){
-  if(timer)return;
-  timer=setInterval(()=>{
-    if(left>0){left--;document.getElementById('timeShow').textContent=fmt(left)}
-    else{pauseTimer();alert('⏰ 时间到！该休息一下啦～')}
-  },1000);
-}
-function pauseTimer(){clearInterval(timer);timer=null}
-function resetTimer(){pauseTimer();left=total;document.getElementById('timeShow').textContent=fmt(left)}
+function setMode(btn,min){document.querySelectorAll('.mode').forEach(b=>b.classList.remove('on'));btn.classList.add('on');total=min*60;left=total;document.getElementById('timeShow').textContent=fmt(left);}
+function startTimer(){if(timer)return;timer=setInterval(()=>{if(left>0){left--;document.getElementById('timeShow').textContent=fmt(left);}else{pauseTimer();alert('⏰ 时间到！该休息一下啦～');}},1000);}
+function pauseTimer(){clearInterval(timer);timer=null;}
+function resetTimer(){pauseTimer();left=total;document.getElementById('timeShow').textContent=fmt(left);}
 
-/* ============ 单位换算 ============ */
-const UNITS={
-  length:{米:1,千米:1000,厘米:0.01,毫米:0.001,英里:1609.344},
-  weight:{千克:1,克:0.001,吨:1000,斤:0.5,磅:0.453592},
-  time:{秒:1,分钟:60,小时:3600,天:86400},
-  temp:null,
-  money:{人民币:1,美元:7.25,欧元:7.85,日元:0.048,英镑:9.2}
-};
-function renderUnit(){
-  const type=document.getElementById('unitType').value;
-  const from=document.getElementById('unitFrom'),to=document.getElementById('unitTo');
-  from.innerHTML='';to.innerHTML='';
-  const list=type==='temp'?['摄氏度','华氏度','开尔文']:Object.keys(UNITS[type]);
-  list.forEach(u=>{from.innerHTML+='<option>'+u+'</option>';to.innerHTML+='<option>'+u+'</option>'});
-  to.selectedIndex=1;calcUnit();
-}
-function calcUnit(){
-  const type=document.getElementById('unitType').value;
-  const val=parseFloat(document.getElementById('unitVal').value)||0;
-  const f=document.getElementById('unitFrom').value,t=document.getElementById('unitTo').value;
-  let r;
-  if(type==='temp'){
-    const c=f==='摄氏度'?val:f==='华氏度'?(val-32)*5/9:val-273.15;
-    r=t==='摄氏度'?c:t==='华氏度'?c*9/5+32:c+273.15;
-  }else{r=val*UNITS[type][f]/UNITS[type][t]}
-  document.getElementById('unitResult').textContent=val+' '+f+' = '+r.toFixed(4)+' '+t;
-}
+/* 单位换算 */
+const UNITS={length:{米:1,千米:1000,厘米:0.01,毫米:0.001,英里:1609.344},weight:{千克:1,克:0.001,吨:1000,斤:0.5,磅:0.453592},time:{秒:1,分钟:60,小时:3600,天:86400},temp:null,money:{人民币:1,美元:7.25,欧元:7.85,日元:0.048,英镑:9.2}};
+function renderUnit(){const type=document.getElementById('unitType').value;const from=document.getElementById('unitFrom'),to=document.getElementById('unitTo');from.innerHTML='';to.innerHTML='';const list=type==='temp'?['摄氏度','华氏度','开尔文']:Object.keys(UNITS[type]);list.forEach(u=>{from.innerHTML+='<option>'+u+'</option>';to.innerHTML+='<option>'+u+'</option>'});to.selectedIndex=1;calcUnit();}
+function calcUnit(){const type=document.getElementById('unitType').value;const val=parseFloat(document.getElementById('unitVal').value)||0;const f=document.getElementById('unitFrom').value,t=document.getElementById('unitTo').value;let r;if(type==='temp'){const c=f==='摄氏度'?val:f==='华氏度'?(val-32)*5/9:val-273.15;r=t==='摄氏度'?c:t==='华氏度'?c*9/5+32:c+273.15;}else{r=val*UNITS[type][f]/UNITS[type][t];}document.getElementById('unitResult').textContent=val+' '+f+' = '+r.toFixed(4)+' '+t;}
+renderUnit(); // 初始化
 
-/* ============ 进制转换 ============ */
-function calcBase(){
-  const from=parseInt(document.getElementById('fromBase').value);
-  const to=parseInt(document.getElementById('toBase').value);
-  const input=document.getElementById('baseInput').value.trim();
-  const box=document.getElementById('baseResult');
-  if(!input){box.textContent='请输入数值';return}
-  const neg=input.startsWith('-');
-  const digits=neg?input.slice(1).trim():input;
-  if(!/^[0-9a-fA-F]+$/.test(digits)){box.textContent='⚠️ 含非法字符';return}
-  const num=parseInt(digits,from);
-  if(isNaN(num)){box.textContent='⚠️ 输入不符合 '+from+' 进制格式';return}
-  box.textContent=input+'  (十进制: '+num+')  →  '+(neg?'-':'')+num.toString(to).toUpperCase();
-}
+/* 进制转换 */
+function calcBase(){const from=parseInt(document.getElementById('fromBase').value);const to=parseInt(document.getElementById('toBase').value);const input=document.getElementById('baseInput').value.trim();const box=document.getElementById('baseResult');if(!input){box.textContent='请输入数值';return;}const neg=input.startsWith('-');const digits=neg?input.slice(1).trim():input;if(!/^[0-9a-fA-F]+$/.test(digits)){box.textContent='⚠️ 含非法字符';return;}const num=parseInt(digits,from);if(isNaN(num)){box.textContent='⚠️ 输入不符合 '+from+' 进制格式';return;}box.textContent=input+'  (十进制: '+num+')  →  '+(neg?'-':'')+num.toString(to).toUpperCase();}
+calcBase(); // 初始化
 
-/* ============ 课程表 ============ */
+/* 课程表 */
 let courses=load('courses',[]);
-function addCourse(){
-  const name=document.getElementById('csName').value.trim();
-  if(!name){alert('请填写课程名称');return}
-  courses.push({
-    day:document.getElementById('csDay').value,
-    name:name,
-    time:document.getElementById('csTime').value.trim()
-  });
-  document.getElementById('csName').value='';document.getElementById('csTime').value='';
-  save('courses',courses);renderCourses();
-}
-function delCourse(i){courses.splice(i,1);save('courses',courses);renderCourses()}
-function renderCourses(){
-  const order=['周一','周二','周三','周四','周五','周六','周日'];
-  const sorted=courses.map((c,i)=>({...c,_i:i})).sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day));
-  const tb=document.getElementById('csBody');tb.innerHTML='';
-  sorted.forEach(c=>{
-    const tr=document.createElement('tr');
-    tr.innerHTML='<td>'+c.day+'</td><td>'+
+function addCourse(){const name=document.getElementById('csName').value.trim();if(!name){alert('请填写课程名称');return;}courses.push({day:document.getElementById('csDay').value,name:name,time:document.getElementById('csTime').value.trim()});document.getElementById('csName').value='';document.getElementById('csTime').value='';save('courses',courses);renderCourses();}
+function delCourse(i){courses.splice(i,1);save('courses',courses);renderCourses();}
+function renderCourses(){const order=['周一','周二','周三','周四','周五','周六','周日'];const sorted=courses.map((c,i)=>({...c,_i:i})).sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day));const tb=document.getElementById('csBody');tb.innerHTML='';sorted.forEach(c=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+c.day+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.time)+'</td><td><button class="del mini" onclick="delCourse('+c._i+')">✕</button></td>';tb.appendChild(tr);});document.getElementById('csStat').textContent='共 '+courses.length+' 门课程';}
+renderCourses(); // 初始化
 
----
+/* 快递记录 */
+let exps=load('exps',[]);
+function addExp(){const name=document.getElementById('expName').value.trim(),no=document.getElementById('expNo').value.trim();if(!name&&!no)return;exps.push({name:name||'未命名',no:no,got:false});document.getElementById('expName').value='';document.getElementById('expNo').value='';save('exps',exps);renderExps();}
+function toggleExp(i){exps[i].got=!exps[i].got;save('exps',exps);renderExps();}
+function delExp(i){exps.splice(i,1);save('exps',exps);renderExps();}
+function renderExps(){const ul=document.getElementById('expList');ul.innerHTML='';exps.forEach((e,i)=>{const li=document.createElement('li');if(e.got)li.className='got';li.innerHTML='<span>'+esc(e.name)+' '+esc(e.no)+'</span><span class="badge '+(e.got?'got':'')+'" onclick="toggleExp('+i+')">'+(e.got?'已取':'待取')+'</span><button class="del mini warn" onclick="delExp('+i+')">✕</button>';ul.appendChild(li);});document.getElementById('expStat').textContent='共 '+exps.length+' 件快递';}
+renderExps(); // 初始化
+
+/* 便签 */
+let note=load('note','');
+document.getElementById('note').value=note;
+function saveNote(){const v=document.getElementById('note').value;save('note',v);document.getElementById('noteTip').textContent='已自动保存 '+new Date().toLocaleTimeString();}
+
+/* 函数图像 */
+let canvas=document.getElementById('plotCanvas'),ctx=canvas.getContext('2d');
+function drawFn(){
+  const fnStr=document.getElementById('fnInput').value;
+  const color=document.getElementById('fnColor').value;
+  const range=parseInt(document.getElementById('fnRange').value);
+  const msg=document.getElementById('plotMsg');
+  canvas.width=canvas.clientWidth*2;canvas.height=420*2;
+  const w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#fafaff';ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='#e3e3f0';ctx.lineWidth=2;
+  const cx=w/2,cy=h/2,scaleX=(w/2)/range,scaleY=(h/2)/range;
+  for(let i=-range;i<=range;i++){
+    if(i===0)continue;
+    ctx.beginPath();ctx.moveTo(cx+i*scaleX,0);ctx.lineTo(cx+i*scaleX,h);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,cy+i*scaleY);ctx.lineTo(w,cy+i*scaleY);ctx.stroke();
+  }
+  ctx.strokeStyle='#ccc';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke();
+  
+  let f;
+  try {
+    let jsStr = fnStr.replace(/sin/g,'Math.sin').replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan')
+                     .replace(/asin/g,'Math.asin').replace(/acos/g,'Math.acos').replace(/atan/g,'Math.atan')
+                     .replace(/log/g,'Math.log10').replace(/ln/g,'Math.log').replace(/sqrt/g,'Math.sqrt')
+                     .replace(/abs/g,'Math.abs').replace(/exp/g,'Math.exp').replace(/pi/g,'Math.PI')
+                     .replace(/\^/g,'**');
+    f = new Function('x', 'return ' + jsStr);
+    f(0); // 测试
+  } catch(e) {
+    msg.innerHTML='<span style="color:#e74c3c">⚠️ 表达式错误，请检查</span>';
+    return;
+  }
+  
+  ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();
+  let started=false;
+  for(let px=0;px<w;px++){
+    const x=(px-cx)/scaleX;
+    let y;
+    try { y=f(x); } catch(e) { y=NaN; }
+    if(isNaN(y)||!isFinite(y)){started=false;continue;}
+    const py=cy-y*scaleY;
+    if(!started){ctx.moveTo(px,py);started=true;}
+    else{ctx.lineTo(px,py);}
+  }
+  ctx.stroke();
+  msg.innerHTML='✅ 绘制成功: <b>y = '+esc(fnStr)+'</b>';
+}
+setTimeout(drawFn, 100); // 延迟初始化以适应宽度
+window.addEventListener('resize', drawFn);
+</script>
+</body>
+</html>
