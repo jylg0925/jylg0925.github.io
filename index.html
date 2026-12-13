@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园学习工具箱</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px;color:#333}
+.wrap{max-width:1200px;margin:0 auto}
+header{text-align:center;color:#fff;margin-bottom:24px}
+header h1{font-size:30px;letter-spacing:2px}
+header p{opacity:.85;margin-top:6px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:18px;margin-bottom:14px;color:#5b4a9e;border-left:4px solid #667eea;padding-left:10px}
+input,select,textarea,button{font-size:14px;font-family:inherit}
+input[type=text],input[type=number],select,textarea{width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#667eea}
+button{background:#667eea;color:#fff;border:none;border-radius:8px;padding:9px 14px;cursor:pointer}
+button:hover{background:#5563d8}
+button.mini{padding:4px 8px;font-size:12px}
+button.warn{background:#e74c3c}
+button.ok{background:#27ae60}
+.row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.row>.fix{flex:0 0 auto}
+.stat{font-size:12px;color:#999;margin-top:8px}
+/* 待办 */
+#todoList{list-style:none}
+#todoList li{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px dashed #eee}
+#todoList li span{flex:1}
+#todoList li.done span{text-decoration:line-through;color:#aaa}
+.circle{width:18px;height:18px;border:2px solid #667eea;border-radius:50%;cursor:pointer;flex-shrink:0}
+li.done .circle{background:#667eea}
+/* 番茄钟 */
+.timer{text-align:center}
+.timer .time{font-size:52px;font-weight:bold;color:#5b4a9e;margin:10px 0;font-variant-numeric:tabular-nums}
+.timer .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.timer .btns button{padding:7px 12px;font-size:13px}
+.timer .btns .mode{background:#e8eaf6;color:#5b4a9e}
+.timer .btns .mode.on{background:#667eea;color:#fff}
+/* 换算/进制 */
+.unit-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.unit-row label{width:70px;font-size:13px;color:#666;flex-shrink:0}
+.unit-row input,.unit-row select{flex:1}
+.result{margin-top:12px;background:#f4f5fb;border-radius:8px;padding:10px;font-size:14px;color:#5b4a9e;min-height:40px;word-break:break-all}
+.tip{font-size:12px;color:#999;margin-top:8px}
+/* 课程表 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #e3e3f0;padding:6px;text-align:center}
+th{background:#f4f5fb;color:#5b4a9e}
+td .del{color:#e74c3c;cursor:pointer;border:none;background:none;padding:0 4px}
+/* 快递 */
+#expList{list-style:none}
+#expList li{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px dashed #eee;font-size:14px}
+#expList li span{flex:1}
+#expList li.got span{color:#aaa;text-decoration:line-through}
+.badge{font-size:11px;padding:2px 6px;border-radius:10px;background:#ffe9d6;color:#e67e22;flex-shrink:0}
+.badge.got{background:#d5f5e3;color:#27ae60}
+/* 函数图像 */
+#plotCanvas{width:100%;background:#fafaff;border:1px solid #e3e3f0;border-radius:8px;touch-action:none}
+.plot-ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.plot-ctrl input{flex:2;min-width:140px}
+.plot-ctrl select{flex:1;min-width:100px}
+.legend{font-size:12px;color:#666;margin-top:8px;line-height:1.8}
+.legend b{color:#5b4a9e}
+footer{text-align:center;color:rgba(255,255,255,.7);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📚 校园学习工具箱</h1>
+    <p>待办 · 专注 · 换算 · 进制 · 课程表 · 快递 · 函数图像 · 便签</p >
+  </header>
+
+  <div class="grid">
+    <!-- 今日待办 -->
+    <div class="card">
+      <h2>✅ 今日待办</h2>
+      <div class="row">
+        <input type="text" id="todoInput" placeholder="输入待办事项，回车添加">
+        <button class="fix" onclick="addTodo()">添加</button>
+      </div>
+      <ul id="todoList"></ul>
+      <div class="stat" id="todoStat"></div>
+    </div>
+
+    <!-- 番茄专注钟 -->
+    <div class="card">
+      <h2>⏱️ 番茄专注钟</h2>
+      <div class="timer">
+        <div class="btns">
+          <button class="mode on" onclick="setMode(this,25)">专注25</button>
+          <button class="mode" onclick="setMode(this,45)">专注45</button>
+          <button class="mode" onclick="setMode(this,5)">休息5</button>
+        </div>
+        <div class="time" id="timeShow">25:00</div>
+        <div class="btns">
+          <button onclick="startTimer()">开始</button>
+          <button onclick="pauseTimer()">暂停</button>
+          <button onclick="resetTimer()">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 单位换算 -->
+    <div class="card">
+      <h2>🔁 单位换算</h2>
+      <div class="row">
+        <select id="unitType" onchange="renderUnit()">
+          <option value="length">长度</option>
+          <option value="weight">重量</option>
+          <option value="time">时间</option>
+          <option value="temp">温度</option>
+          <option value="money">货币</option>
+        </select>
+      </div>
+      <div class="unit-row"><label>数值</label><input type="number" id="unitVal" value="1" oninput="calcUnit()"></div>
+      <div class="unit-row"><label>从</label><select id="unitFrom" onchange="calcUnit()"></select></div>
+      <div class="unit-row"><label>到</label><select id="unitTo" onchange="calcUnit()"></select></div>
+      <div class="result" id="unitResult"></div>
+    </div>
+
+    <!-- 进制转换 -->
+    <div class="card">
+      <h2>🧮 进制转换</h2>
+      <div class="row">
+        <select id="fromBase" onchange="calcBase()">
+          <option value="2">二进制 (2)</option>
+          <option value="8">八进制 (8)</option>
+          <option value="10" selected>十进制 (10)</option>
+          <option value="16">十六进制 (16)</option>
+        </select>
+        <select id="toBase" onchange="calcBase()">
+          <option value="2">二进制 (2)</option>
+          <option value="8">八进制 (8)</option>
+          <option value="10">十进制 (10)</option>
+          <option value="16" selected>十六进制 (16)</option>
+        </select>
+      </div>
+      <div class="unit-row"><label>输入</label><input type="text" id="baseInput" value="255" oninput="calcBase()"></div>
+      <div class="result" id="baseResult"></div>
+      <div class="tip">支持 2/8/10/16 进制互转，十六进制可输入 a-f 或 A-F，支持负数。</div>
+    </div>
+
+    <!-- 课程表 -->
+    <div class="card wide">
+      <h2>📅 我的课程表</h2>
+      <div class="row">
+        <select id="csDay">
+          <option>周一</option><option>周二</option><option>周三</option>
+          <option>周四</option><option>周五</option><option>周六</option><option>周日</option>
+        </select>
+        <input type="text" id="csName" placeholder="课程名称，如：高等数学">
+        <input type="text" id="csTime" placeholder="时间/地点，如：8:00 教三201">
+        <button class="fix" onclick="addCourse()">添加</button>
+      </div>
+      <table>
+        <thead><tr><th>星期</th><th>课程</th><th>时间 / 地点</th><th style="width:60px">操作</th></tr></thead>
+        <tbody id="csBody"></tbody>
+      </table>
+      <div class="stat" id="csStat"></div>
+    </div>
+
+    <!-- 快递记录 -->
+    <div class="card">
+      <h2>📦 快递记录</h2>
+      <div class="row">
+        <input type="text" id="expName" placeholder="物品名称，如：教材">
+        <input type="text" id="expNo" placeholder="单号/取件码">
+        <button class="fix" onclick="addExp()">添加</button>
+      </div>
+      <ul id="expList"></ul>
+      <div class="stat" id="expStat"></div>
+    </div>
+
+    <!-- 速记便签 -->
+    <div class="card">
+      <h2>📝 速记便签</h2>
+      <textarea id="note" style="height:150px;resize:vertical" placeholder="随手记灵感、知识点……" oninput="saveNote()"></textarea>
+      <div class="tip" id="noteTip">已自动保存在本机</div>
+    </div>
+
+    <!-- 函数图像 -->
+    <div class="card wide">
+      <h2>📈 函数图像绘制</h2>
+      <div class="plot-ctrl">
+        <input type="text" id="fnInput" value="sin(x)" placeholder="输入函数，如：x^2 或 sin(x)+cos(2*x)" oninput="drawFn()">
+        <select id="fnColor" onchange="drawFn()">
+          <option value="#667eea">蓝紫</option>
+          <option value="#e74c3c">红色</option>
+          <option value="#27ae60">绿色</option>
+          <option value="#e67e22">橙色</option>
+        </select>
+        <select id="fnRange" onchange="drawFn()">
+          <option value="10">x: -10 ~ 10</option>
+          <option value="5">x: -5 ~ 5</option>
+          <option value="20">x: -20 ~ 20</option>
+          <option value="50">x: -50 ~ 50</option>
+        </select>
+        <button class="fix" onclick="drawFn()">绘制</button>
+      </div>
+      <canvas id="plotCanvas" width="1120" height="420"></canvas>
+      <div class="legend" id="plotMsg"></div>
+      <div class="legend">
+        支持：<b>+ - * / ^</b> 运算，<b>sin cos tan asin acos atan log ln sqrt abs exp</b> 函数，
+        常量 <b>pi</b>、<b>e</b>。例如：<b>sin(x)</b>、<b>x^2-2*x+1</b>、<b>1/x</b>、<b>sqrt(abs(x))</b>、<b>exp(-x^2)</b>
+      </div>
+    </div>
+  </div>
+
+  <footer>校园学习工具箱 · 纯前端实现，数据仅存于你的浏览器</footer>
+</div>
+
+<script>
+/* ============ 工具函数 ============ */
+function load(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v==null?def:v}catch(e){return def}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ============ 今日待办 ============ */
+let todos=load('todos',[]);
+function addTodo(){
+  const el=document.getElementById('todoInput'),v=el.value.trim();
+  if(!v)return;
+  todos.push({text:v,done:false});el.value='';save('todos',todos);renderTodos();
+}
+function toggleTodo(i){todos[i].done=!todos[i].done;save('todos',todos);renderTodos()}
+function delTodo(i){todos.splice(i,1);save('todos',todos);renderTodos()}
+function renderTodos(){
+  const ul=document.getElementById('todoList');ul.innerHTML='';
+  todos.forEach((t,i)=>{
+    const li=document.createElement('li');
+    if(t.done)li.className='done';
+    li.innerHTML='<div class="circle" onclick="toggleTodo('+i+')"></div><span>'+esc(t.text)+'</span><button class="del mini warn" onclick="delTodo('+i+')">✕</button>';
+    ul.appendChild(li);
+  });
+  document.getElementById('todoStat').textContent='共 '+todos.length+' 项，已完成 '+todos.filter(t=>t.done).length+' 项';
+}
+document.getElementById('todoInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()});
+
+/* ============ 番茄专注钟 ============ */
+let total=25*60,left=total,timer=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function setMode(btn,min){
+  document.querySelectorAll('.mode').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');total=min*60;left=total;
+  document.getElementById('timeShow').textContent=fmt(left);
+}
+function startTimer(){
+  if(timer)return;
+  timer=setInterval(()=>{
+    if(left>0){left--;document.getElementById('timeShow').textContent=fmt(left)}
+    else{pauseTimer();alert('⏰ 时间到！该休息一下啦～')}
+  },1000);
+}
+function pauseTimer(){clearInterval(timer);timer=null}
+function resetTimer(){pauseTimer();left=total;document.getElementById('timeShow').textContent=fmt(left)}
+
+/* ============ 单位换算 ============ */
+const UNITS={
+  length:{米:1,千米:1000,厘米:0.01,毫米:0.001,英里:1609.344},
+  weight:{千克:1,克:0.001,吨:1000,斤:0.5,磅:0.453592},
+  time:{秒:1,分钟:60,小时:3600,天:86400},
+  temp:null,
+  money:{人民币:1,美元:7.25,欧元:7.85,日元:0.048,英镑:9.2}
+};
+function renderUnit(){
+  const type=document.getElementById('unitType').value;
+  const from=document.getElementById('unitFrom'),to=document.getElementById('unitTo');
+  from.innerHTML='';to.innerHTML='';
+  const list=type==='temp'?['摄氏度','华氏度','开尔文']:Object.keys(UNITS[type]);
+  list.forEach(u=>{from.innerHTML+='<option>'+u+'</option>';to.innerHTML+='<option>'+u+'</option>'});
+  to.selectedIndex=1;calcUnit();
+}
+function calcUnit(){
+  const type=document.getElementById('unitType').value;
+  const val=parseFloat(document.getElementById('unitVal').value)||0;
+  const f=document.getElementById('unitFrom').value,t=document.getElementById('unitTo').value;
+  let r;
+  if(type==='temp'){
+    const c=f==='摄氏度'?val:f==='华氏度'?(val-32)*5/9:val-273.15;
+    r=t==='摄氏度'?c:t==='华氏度'?c*9/5+32:c+273.15;
+  }else{r=val*UNITS[type][f]/UNITS[type][t]}
+  document.getElementById('unitResult').textContent=val+' '+f+' = '+r.toFixed(4)+' '+t;
+}
+
+/* ============ 进制转换 ============ */
+function calcBase(){
+  const from=parseInt(document.getElementById('fromBase').value);
+  const to=parseInt(document.getElementById('toBase').value);
+  const input=document.getElementById('baseInput').value.trim();
+  const box=document.getElementById('baseResult');
+  if(!input){box.textContent='请输入数值';return}
+  const neg=input.startsWith('-');
+  const digits=neg?input.slice(1).trim():input;
+  if(!/^[0-9a-fA-F]+$/.test(digits)){box.textContent='⚠️ 含非法字符';return}
+  const num=parseInt(digits,from);
+  if(isNaN(num)){box.textContent='⚠️ 输入不符合 '+from+' 进制格式';return}
+  box.textContent=input+'  (十进制: '+num+')  →  '+(neg?'-':'')+num.toString(to).toUpperCase();
+}
+
+/* ============ 课程表 ============ */
+let courses=load('courses',[]);
+function addCourse(){
+  const name=document.getElementById('csName').value.trim();
+  if(!name){alert('请填写课程名称');return}
+  courses.push({
+    day:document.getElementById('csDay').value,
+    name:name,
+    time:document.getElementById('csTime').value.trim()
+  });
+  document.getElementById('csName').value='';document.getElementById('csTime').value='';
+  save('courses',courses);renderCourses();
+}
+function delCourse(i){courses.splice(i,1);save('courses',courses);renderCourses()}
+function renderCourses(){
+  const order=['周一','周二','周三','周四','周五','周六','周日'];
+  const sorted=courses.map((c,i)=>({...c,_i:i})).sort((a,b)=>order.indexOf(a.day)-order.indexOf(b.day));
+  const tb=document.getElementById('csBody');tb.innerHTML='';
+  sorted.forEach(c=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+c.day+'</td><td>'+
+
+---
